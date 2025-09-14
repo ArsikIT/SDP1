@@ -1,16 +1,20 @@
+import java.util.EnumSet;
+import java.util.List;
+
 public class Sandwich {
-    private int size;
-    private boolean cheese;
-    private boolean pepperoni;
-    private boolean salad;
-    private boolean cucumber;
-    private boolean tomato;
+    private Size size;
+    private List<Ingredient> ingredients;
 
-    public Sandwich(SandwichBuilder builder) {
+    public Sandwich(SandwichBuilder builder) {  //constructor taking the builder
         this.size = builder.getSize();
-        this.cheese = builder
-
+        this.ingredients = builder.getIngredients();
     }
 
-
+    public String getDescription() {  // returning the text of the sandwich
+        return "Sandwich size: " + size + " " + "ingredients: " + ingredients;
+    }
+    @Override
+    public String toString() {
+        return "Sandwich{" + "size=" + size + ", ingredients=" + ingredients + '}';
+    }
 }
